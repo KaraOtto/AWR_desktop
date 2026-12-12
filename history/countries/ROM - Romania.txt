@@ -149,6 +149,16 @@ if = {
 		id = BA_romania_flavour.6
 		days = 2778
 	}
+
+	#in 1939 Romania has done a mutually exclusive focus
+	country_event = {
+		id = BA_romania_harvest.1
+		days = 190
+	}
+	country_event = {	#intentionally dupe
+		id = BA_romania_harvest.1
+		days = 265
+	}
 }
 
 add_breakthrough_progress = {
@@ -286,14 +296,6 @@ if = {
 		id = BA_romania.14
 		days = 4
 	}
-	country_event = {	#intentionally fires in 1939 as well
-		id = BA_romania_harvest.1
-		days = 190
-	}
-	country_event = {	#intentionally fires in 1939 as well, intentionally dupe
-		id = BA_romania_harvest.1
-		days = 265
-	}
 	add_dynamic_modifier = {
 		modifier = ROM_underdeveloped_arms_industry
 	}
@@ -324,9 +326,10 @@ if = {
 	set_variable = { ROM_constitution_democratic_drift = 0.05 }
 
 	add_ideas = {
+		ROM_underdeveloped_arms_industry_fake
+		ROM_armed_forces_fake
 		ROM_the_polish_romanian_alliance
 		ROM_arms_industry_hidden_idea
-		swi_bank
 	}
 	remove_ideas = neutrality_idea
 	add_opinion_modifier = {
@@ -407,7 +410,11 @@ if = {
 
 set_convoys = 10
 1939.1.1 = {
-	
+	remove_ideas = {
+		ROM_underdeveloped_arms_industry_fake
+		ROM_armed_forces_fake
+	}
+	remove_ideas = ROM_a_flawed_democracy
 	remove_ideas = neutrality_idea
 
 	add_political_power = 1198

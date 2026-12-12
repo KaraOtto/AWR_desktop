@@ -141,6 +141,681 @@ country_event = {
 	}
 }
 
+country_event = {
+	id = AWR_CHI.8
+	title = AWR_CHI.8.t
+	desc = AWR_CHI.8.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {# yes
+		name = AWR_CHI.8.a
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		custom_effect_tooltip = THIS_IS_HISTORICAL_TT
+		effect_tooltip = {
+			SUY = {
+				transfer_state = 1084
+				transfer_state = 1086
+				transfer_state = 746
+			}
+			1084 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			1086 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			746 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			1043 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			if = {
+				limit = {
+					has_character = PLM_prince_demchugdongrub
+				}
+				set_cosmetic_tag = MEN_PLM_chahar_league   
+			    else = {
+					set_cosmetic_tag = MEN_PLM_chahar					
+				}
+			}
+		}
+
+		hidden_effect = {
+			set_party_name = {
+				ideology = neutrality 
+				name = MEN_PLM_chahar_party
+				long_name = MEN_PLM_chahar_party_long
+			}		
+			SUY = {
+				country_event = {
+					days = 2 id = AWR_CHI.9
+				}
+			}
+			SHX = {
+				country_event = {
+					days = 2 id = AWR_CHI.9
+				}
+			}
+		}
+	}
+	option = {# no
+		name = AWR_CHI.8.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		CHI = {
+			country_event = {
+				days = 2 id = AWR_CHI.11
+			}
+		}
+		custom_effect_tooltip = due_to_SHX_stationed_troops_SUI_will_transfer_tt
+		custom_effect_tooltip = this_could_lead_to_war_tt
+	}
+}
+
+country_event = {
+	id = AWR_CHI.9
+	title = AWR_CHI.9.t
+	desc = AWR_CHI.9.d
+	picture = GFX_report_prince_de
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = AWR_CHI.9.a
+		ai_chance = {
+			factor = 100
+		}
+		MEN = {
+			if = {
+				limit = {
+					has_character = PLM_prince_demchugdongrub
+				}
+				set_cosmetic_tag = MEN_PLM_chahar_league
+				set_party_name = {
+					ideology = neutrality 
+					name = MEN_PLM_chahar_party
+					long_name = MEN_PLM_chahar_party_long
+				}   
+			    else = {
+					set_cosmetic_tag = MEN_PLM_chahar
+					set_party_name = {
+						ideology = neutrality 
+						name = MEN_PLM_chahar_mon_neutrality_party
+						long_name = MEN_PLM_chahar_mon_neutrality_party_long
+					} 
+				}
+			}
+		}
+		if = {
+			limit = {
+				tag = SUY
+			}
+			SUY = {
+				transfer_state = 1084
+				transfer_state = 1086
+				transfer_state = 746
+			}
+			else = {
+				effect_tooltip = {
+					SUY = {
+						transfer_state = 1084
+						transfer_state = 1086
+						transfer_state = 746
+					}
+				}
+			}
+		}
+		
+		1084 = {
+			set_state_flag = chi_mon_autonomy_flag
+			add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+		}
+		1086 = {
+			set_state_flag = chi_mon_autonomy_flag
+			add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+		}
+		746 = {
+			set_state_flag = chi_mon_autonomy_flag
+			add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+		}
+		1043 = {
+			set_state_flag = chi_mon_autonomy_flag
+			add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+		}
+		hidden_effect = {
+			CHI = {#got the yes news
+				country_event = {
+					days = 1 id = AWR_CHI.10
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.10
+	title = AWR_CHI.10.t
+	desc = AWR_CHI.10.d
+	picture = GFX_report_prince_de
+	fire_only_once = yes
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = AWR_CHI.10.a
+		effect_tooltip = {
+			SUY = {
+				transfer_state = 1084
+				transfer_state = 1086
+				transfer_state = 746
+			}
+			1084 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			1086 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			746 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			1043 = {
+				set_state_flag = chi_mon_autonomy_flag
+				add_dynamic_modifier = { modifier = chi_mon_autonomy scope = SUY }
+			}
+			MEN = {
+				if = {
+					limit = {
+						has_character = PLM_prince_demchugdongrub
+					}
+					set_cosmetic_tag = MEN_PLM_chahar_league
+					set_party_name = {
+						ideology = neutrality 
+						name = MEN_PLM_chahar_party
+						long_name = MEN_PLM_chahar_party_long
+					}   
+					else = {
+						set_cosmetic_tag = MEN_PLM_chahar
+						set_party_name = {
+							ideology = neutrality 
+							name = MEN_PLM_chahar_mon_neutrality_party
+							long_name = MEN_PLM_chahar_mon_neutrality_party_long
+						} 
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.11
+	title = AWR_CHI.11.t
+	desc = AWR_CHI.11.d
+	picture = GFX_report_prince_de
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { country_exists = MEN }
+				diplomatic_relation = {
+					country = MEN
+					relation = guarantee
+					active = no
+				}
+			}
+		}
+	}
+	option = {#let yan(SHX) deal with them
+		name = AWR_CHI.11.a
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		custom_effect_tooltip = there_could_be_a_Jap_intervention_tt
+
+		custom_effect_tooltip = generic_skip_one_line_tt
+		SHX = {
+			country_event = {
+				days = 2 id = AWR_CHI.12
+			}
+		}
+	}
+	option = {# yan and we involve
+		name = AWR_CHI.11.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		custom_effect_tooltip = there_could_be_a_Jap_intervention_tt
+
+		custom_effect_tooltip = generic_skip_one_line_tt
+		SHX = {
+			country_event = {
+				days = 2 id = AWR_CHI.22
+			}
+		}
+	}
+	option = {# do nothing
+		name = AWR_CHI.11.c
+		ai_chance = {
+			factor = 10
+		}
+		MEN = {#peace
+			country_event = {
+				days = 1 id = AWR_CHI.16
+			}
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.12
+	title = AWR_CHI.12.t
+	desc = AWR_CHI.12.d
+	picture = GFX_report_prince_de_chiang
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#yeah
+		name = AWR_CHI.12.a
+		ai_chance = {
+			factor = 0
+		}
+
+		declare_war_on = { target = MEN type = annex_everything }
+		
+		set_province_controller = 10451
+		set_province_controller = 4960
+		set_province_controller = 1959
+		set_province_controller = 12706
+		set_province_controller = 3427
+		set_province_controller = 10854
+		set_province_controller = 4986
+		
+		CHI = {#got the yes news from SHX
+			country_event = {
+				days = 1 id = AWR_CHI.13
+			}
+		}
+		MEN = {#got the war news from SHX
+			country_event = {
+				id = AWR_CHI.14
+			}
+		}
+	}
+	option = {#fuck no
+		name = AWR_CHI.12.b
+		ai_chance = {
+			factor = 100
+		}
+		CHI = {#got the no news from SHX
+			country_event = {
+				days = 1 id = AWR_CHI.15
+			}
+		}
+		custom_effect_tooltip = this_could_lead_to_war_tt
+	}
+}
+
+country_event = {
+	id = AWR_CHI.13
+	title = AWR_CHI.13.t
+	desc = AWR_CHI.13.d
+	picture = GFX_report_prince_de_chiang
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = AWR_CHI.13.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.14
+	title = AWR_CHI.14.t
+	desc = AWR_CHI.14.d
+	picture = GFX_report_yan
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = AWR_CHI.14.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.15
+	title = AWR_CHI.15.t
+	desc = AWR_CHI.15.d
+	picture = GFX_report_prince_de_yan
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#peace
+		name = AWR_CHI.15.a
+		ai_chance = {
+			factor = 0
+		}
+		SHX = {#got the yes news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.16
+			}
+		}
+		MEN = {#got the yes news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.16
+			}
+		}
+	}
+	option = {#how about we join as well
+		name = AWR_CHI.15.b
+		ai_chance = {
+			factor = 100
+		}
+		SHX = {#got the how-about-we-join news from CHI
+			country_event = {
+				days = 2 id = AWR_CHI.17
+			}
+		}
+
+	}
+	option = {#kill em all
+		name = AWR_CHI.15.c
+		ai_chance = {
+			factor = 0
+		}
+		declare_war_on = { target = MEN type = annex_everything }
+		declare_war_on = { target = SHX type = annex_everything }
+		hidden_effect = {
+			MEN = {
+				country_event = {
+					id = AWR_CHI.21
+				}
+			}
+			SHX = {
+				country_event = {
+					id = AWR_CHI.21
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.16
+	title = AWR_CHI.16.t
+	desc = AWR_CHI.16.d
+	picture = GFX_report_event_HHK_failure
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = AWR_CHI.16.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.17
+	title = AWR_CHI.17.t
+	desc = AWR_CHI.17.d
+	picture = GFX_report_prince_de_chiang
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#sure then
+		name = AWR_CHI.17.a
+		ai_chance = {
+			factor = 80
+		}
+		CHI = {#got the yes news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.18
+			}
+		}
+	}
+	option = {#still nah
+		name = AWR_CHI.17.b
+		ai_chance = {
+			factor = 20
+		}
+		CHI = {#got the no news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.20
+			}
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.18
+	title = AWR_CHI.18.t
+	desc = AWR_CHI.18.d
+	picture = GFX_report_prince_de_yan
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#sure then
+		name = AWR_CHI.18.a
+		ai_chance = {
+			factor = 100
+		}
+		CHI = {
+			declare_war_on = { target = MEN type = annex_everything }
+		}		
+		SHX = {
+			add_to_war = { targeted_alliance = CHI enemy = MEN }
+			
+			set_province_controller = 10451
+			set_province_controller = 4960
+			set_province_controller = 1959
+			set_province_controller = 12706
+			set_province_controller = 3427
+			set_province_controller = 10854
+			set_province_controller = 4986				
+		}
+		MEN = {#got the war news from SHX & CHI
+			country_event = {
+				id = AWR_CHI.19
+			}
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.19
+	title = AWR_CHI.19.t
+	desc = AWR_CHI.19.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = AWR_CHI.19.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.20
+	title = AWR_CHI.20.t
+	desc = AWR_CHI.20.d
+	picture = GFX_report_prince_de_yan
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#whatever
+		name = AWR_CHI.20.a
+		ai_chance = {
+			factor = 50
+		}
+		SHX = {#got the yes news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.16
+			}
+		}
+		MEN = {#got the yes news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.16
+			}
+		}
+	}
+	option = {#killem all===>>
+		name = AWR_CHI.20.b
+		ai_chance = {
+			factor = 50
+		}
+		declare_war_on = { target = MEN type = annex_everything }
+		declare_war_on = { target = SHX type = annex_everything }
+		hidden_effect = {
+			MEN = {
+				country_event = {
+					id = AWR_CHI.21
+				}
+			}
+			SHX = {
+				country_event = {
+					id = AWR_CHI.21
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.21
+	title = AWR_CHI.21.t
+	desc = AWR_CHI.21.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#war is on boiiii
+		name = AWR_CHI.21.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.22
+	title = AWR_CHI.22.t
+	desc = AWR_CHI.22.d
+	picture = GFX_report_prince_de_chiang
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#yeah
+		name = AWR_CHI.22.a
+		ai_chance = {
+			factor = 100
+		}
+		
+		declare_war_on = { target = MEN type = annex_everything }
+		
+		set_province_controller = 10451
+		set_province_controller = 4960
+		set_province_controller = 1959
+		set_province_controller = 12706
+		set_province_controller = 3427
+		set_province_controller = 10854
+		set_province_controller = 4986
+		
+		CHI = {#got the yes news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.18
+			}
+		}
+		MEN = {#got the war news from SHX
+			country_event = {
+				id = AWR_CHI.19
+			}
+		}
+	}
+	option = {#fuck no
+		name = AWR_CHI.22.b
+		ai_chance = {
+			factor = 0
+		}
+		CHI = {#got the no news from SHX
+			country_event = {
+				days = 2 id = AWR_CHI.20
+			}
+		}
+	}
+}
+
+country_event = {
+	id = AWR_CHI.21
+	title = AWR_CHI.21.t
+	desc = AWR_CHI.21.d
+	picture = GFX_report_event_chiang_speech
+
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {#war is on boiiii
+		name = AWR_CHI.21.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
 country_event = { #张国焘前来投奔
 	id = AWR_CHI.1000
 	title = AWR_CHI.1000.t

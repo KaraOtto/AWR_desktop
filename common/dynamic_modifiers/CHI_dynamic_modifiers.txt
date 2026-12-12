@@ -391,7 +391,7 @@ CHI_power_blocs_reformed_government = {
 
 }
 
-CHI_industry_dynamic_modifier = {
+CHI_industry_dynamic_modifier = { #工业
 	icon = GFX_idea_CHI_industry
 	enable = { tag = CHI }
 	remove_trigger = { always = no }
@@ -413,7 +413,7 @@ CHI_industry_dynamic_modifier = {
 	industrial_capacity_dockyard = CHI_industry_dynamic_modifier_industrial_capacity_dockyard
 }
 
-CHI_research_dynamic_modifier = {
+CHI_research_dynamic_modifier = { #研究
 	icon = GFX_idea_CHI_research
 	enable = { tag = CHI }
 	remove_trigger = { always = no }
@@ -422,7 +422,7 @@ CHI_research_dynamic_modifier = {
 	special_project_speed_factor = CHI_research_dynamic_modifier_special_project_speed_factor
 }
 
-CHI_the_inner_circle_dm = {
+CHI_the_inner_circle_dm = { #核心集团
 	icon = GFX_idea_generic_fascism_drift_2
 	enable = { always = yes }
 	remove_trigger = {
@@ -433,11 +433,20 @@ CHI_the_inner_circle_dm = {
 	custom_modifier_tooltip = CHI_the_inner_circle_dm_tt
 }
 
-# >>> 游击队：反共驻军修正
+#地区修正
 PRC_g_anticommunist_garrison = { #反共驻军
 	icon = GFX_idea_PRC_Trend_guerrilla_warfare
 	enable = {
 		always = yes
 	}
 }
-# <<< 游击队：反共驻军修正
+
+chi_mon_autonomy = {
+	enable = {
+		always = yes
+	}
+	icon = GFX_modifiers_nomadic
+	local_factories = -0.25
+	recruitable_population_factor = -0.5
+	local_building_slots_factor = -0.25
+}

@@ -140,3 +140,27 @@ on_actions = {
 	}
 }
 # <<< 游击队：亲善政策工厂占用维护
+
+on_actions = {
+	# Faction + protectorates moved here from history/countries/JAP - Japan.txt.
+	# Creating the faction during history load made the Japanese Empire faction manifest
+	# evaluate collection:countries_asia before every country had a capital, which spammed
+	# 'did not have a valid capital state for capital_scope to use' in error.log.
+	on_startup = {
+		effect = {
+			JAP = {
+				if = {
+					limit = { is_in_faction = no }
+					create_faction_from_template = faction_template_japanese_empire_faction
+					add_faction_initiative = 1
+					add_to_faction = MAN
+					add_to_faction = EHB
+					add_to_faction = ECA
+					set_autonomy = { target = MAN autonomous_state = autonomy_wtt_imperial_protectorate }
+					set_autonomy = { target = EHB autonomous_state = autonomy_wtt_imperial_protectorate }
+					set_autonomy = { target = ECA autonomous_state = autonomy_wtt_imperial_protectorate }
+				}
+			}
+		}
+	}
+}
